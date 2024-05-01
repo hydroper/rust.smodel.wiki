@@ -43,7 +43,6 @@ smodel! {
             super();
         }
 
-        #[inheritdoc]
         pub override fn name(&self) -> String {
             "FooBar".into()
         }
@@ -63,7 +62,6 @@ smodel! {
             self.set__y(y.into());
         }
 
-        #[inheritdoc]
         pub override fn name(&self) -> String {
             "FooBarBar".into()
         }
@@ -82,7 +80,6 @@ smodel! {
             super();
         }
 
-        #[inheritdoc]
         pub override fn name(&self) -> String {
             "FooQux".into()
         }
