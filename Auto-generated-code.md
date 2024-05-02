@@ -9,8 +9,8 @@ smodel! {
     type Arena = Arena;
 
     /// My unified data type.
-    struct Symbol {
-        pub fn Symbol() {
+    struct Thingy {
+        pub fn Thingy() {
             super();
         }
 
@@ -28,11 +28,12 @@ smodel! {
         }
     }
 
-    struct Foo: Symbol {
+    struct Foo: Thingy {
         pub fn Foo() {
             super();
         }
 
+        #[inheritdoc]
         pub override fn name(&self) -> String {
             "Foo".into()
         }
@@ -43,6 +44,7 @@ smodel! {
             super();
         }
 
+        #[inheritdoc]
         pub override fn name(&self) -> String {
             "FooBar".into()
         }
@@ -53,25 +55,26 @@ smodel! {
     }
     
     struct FooBarBar: FooBar {
-        let _x: f64 = 0.0;
-        let ref _y: String = "".into();
+        let m_x: f64 = 0.0;
+        let ref m_y: String = "".into();
 
         pub fn FooBarBar(x: f64, y: &str) {
             super();
-            self.set__x(x);
-            self.set__y(y.into());
+            self.set_m_x(x);
+            self.set_m_y(y.into());
         }
 
+        #[inheritdoc]
         pub override fn name(&self) -> String {
             "FooBarBar".into()
         }
 
         pub override fn x(&self) -> f64 {
-            self._x()
+            self.m_x()
         }
 
         pub override fn base_example(&self) -> String {
-            format!("from {}; {}", self._y(), super.base_example())
+            format!("from {}; {}", self.m_y(), super.base_example())
         }
     }
 
@@ -80,6 +83,7 @@ smodel! {
             super();
         }
 
+        #[inheritdoc]
         pub override fn name(&self) -> String {
             "FooQux".into()
         }
@@ -93,37 +97,37 @@ It expands to:
 // Recursive expansion of smodel! macro
 // =====================================
 
-type Arena = crate::Arena<__data__::Symbol>;
+pub type Arena = crate::Arena<__data__::__data_Thingy>;
 #[doc = " My unified data type."]
 #[derive(Clone)]
-struct Symbol(::std::rc::Weak<__data__::Symbol>);
+struct Thingy(::std::rc::Weak<__data__::__data_Thingy>);
 
-impl PartialEq for Symbol {
+impl PartialEq for Thingy {
     fn eq(&self, other: &Self) -> bool {
         self.0.ptr_eq(&other.0)
     }
 }
-impl ::std::hash::Hash for Symbol {
+impl ::std::hash::Hash for Thingy {
     fn hash<H: ::std::hash::Hasher>(&self, state: &mut H) {
         self.0.as_ptr().hash(state)
     }
 }
-impl TryFrom<Symbol> for Foo {
+impl TryFrom<Thingy> for Foo {
     type Error = crate::SModelError;
-    fn try_from(v: Symbol) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0.upgrade().unwrap().__variant {
-            Ok(Foo(Symbol(v.0.clone())))
+    fn try_from(v: Thingy) -> Result<Self, Self::Error> {
+        if let __data__::__variant_Thingy::__data_Foo(_o) = &v.0.upgrade().unwrap().__variant {
+            Ok(Foo(Thingy(v.0.clone())))
         } else {
             Err(crate::SModelError::Contravariant)
         }
     }
 }
-impl TryFrom<Symbol> for FooBar {
+impl TryFrom<Thingy> for FooBar {
     type Error = crate::SModelError;
-    fn try_from(v: Symbol) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0.upgrade().unwrap().__variant {
-            if let __data__::__variant_Foo::FooBar(_o) = &_o.__variant {
-                Ok(FooBar(Foo(Symbol(v.0.clone()))))
+    fn try_from(v: Thingy) -> Result<Self, Self::Error> {
+        if let __data__::__variant_Thingy::__data_Foo(_o) = &v.0.upgrade().unwrap().__variant {
+            if let __data__::__variant_Foo::__data_FooBar(_o) = &_o.__variant {
+                Ok(FooBar(Foo(Thingy(v.0.clone()))))
             } else {
                 Err(crate::SModelError::Contravariant)
             }
@@ -132,13 +136,13 @@ impl TryFrom<Symbol> for FooBar {
         }
     }
 }
-impl TryFrom<Symbol> for FooBarBar {
+impl TryFrom<Thingy> for FooBarBar {
     type Error = crate::SModelError;
-    fn try_from(v: Symbol) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0.upgrade().unwrap().__variant {
-            if let __data__::__variant_Foo::FooBar(_o) = &_o.__variant {
-                if let __data__::__variant_FooBar::FooBarBar(_o) = &_o.__variant {
-                    Ok(FooBarBar(FooBar(Foo(Symbol(v.0.clone())))))
+    fn try_from(v: Thingy) -> Result<Self, Self::Error> {
+        if let __data__::__variant_Thingy::__data_Foo(_o) = &v.0.upgrade().unwrap().__variant {
+            if let __data__::__variant_Foo::__data_FooBar(_o) = &_o.__variant {
+                if let __data__::__variant_FooBar::__data_FooBarBar(_o) = &_o.__variant {
+                    Ok(FooBarBar(FooBar(Foo(Thingy(v.0.clone())))))
                 } else {
                     Err(crate::SModelError::Contravariant)
                 }
@@ -150,12 +154,12 @@ impl TryFrom<Symbol> for FooBarBar {
         }
     }
 }
-impl TryFrom<Symbol> for FooQux {
+impl TryFrom<Thingy> for FooQux {
     type Error = crate::SModelError;
-    fn try_from(v: Symbol) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0.upgrade().unwrap().__variant {
-            if let __data__::__variant_Foo::FooQux(_o) = &_o.__variant {
-                Ok(FooQux(Foo(Symbol(v.0.clone()))))
+    fn try_from(v: Thingy) -> Result<Self, Self::Error> {
+        if let __data__::__variant_Thingy::__data_Foo(_o) = &v.0.upgrade().unwrap().__variant {
+            if let __data__::__variant_Foo::__data_FooQux(_o) = &_o.__variant {
+                Ok(FooQux(Foo(Thingy(v.0.clone()))))
             } else {
                 Err(crate::SModelError::Contravariant)
             }
@@ -165,25 +169,26 @@ impl TryFrom<Symbol> for FooQux {
     }
 }
 #[derive(Clone, PartialEq, Hash)]
-struct Foo(Symbol);
+struct Foo(Thingy);
 
 impl ::std::ops::Deref for Foo {
-    type Target = Symbol;
+    type Target = Thingy;
     fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
-impl From<Foo> for Symbol {
+impl From<Foo> for Thingy {
     fn from(v: Foo) -> Self {
-        Symbol(v.0 .0.clone())
+        Thingy(v.0 .0.clone())
     }
 }
 impl TryFrom<Foo> for FooBar {
     type Error = crate::SModelError;
     fn try_from(v: Foo) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0 .0.upgrade().unwrap().__variant {
-            if let __data__::__variant_Foo::FooBar(_o) = &_o.__variant {
-                Ok(FooBar(Foo(Symbol(v.0 .0.clone()))))
+        if let __data__::__variant_Thingy::__data_Foo(_o) = &v.0 .0.upgrade().unwrap().__variant
+        {
+            if let __data__::__variant_Foo::__data_FooBar(_o) = &_o.__variant {
+                Ok(FooBar(Foo(Thingy(v.0 .0.clone()))))
             } else {
                 Err(crate::SModelError::Contravariant)
             }
@@ -195,10 +200,11 @@ impl TryFrom<Foo> for FooBar {
 impl TryFrom<Foo> for FooBarBar {
     type Error = crate::SModelError;
     fn try_from(v: Foo) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0 .0.upgrade().unwrap().__variant {
-            if let __data__::__variant_Foo::FooBar(_o) = &_o.__variant {
-                if let __data__::__variant_FooBar::FooBarBar(_o) = &_o.__variant {
-                    Ok(FooBarBar(FooBar(Foo(Symbol(v.0 .0.clone())))))
+        if let __data__::__variant_Thingy::__data_Foo(_o) = &v.0 .0.upgrade().unwrap().__variant
+        {
+            if let __data__::__variant_Foo::__data_FooBar(_o) = &_o.__variant {
+                if let __data__::__variant_FooBar::__data_FooBarBar(_o) = &_o.__variant {
+                    Ok(FooBarBar(FooBar(Foo(Thingy(v.0 .0.clone())))))
                 } else {
                     Err(crate::SModelError::Contravariant)
                 }
@@ -213,9 +219,10 @@ impl TryFrom<Foo> for FooBarBar {
 impl TryFrom<Foo> for FooQux {
     type Error = crate::SModelError;
     fn try_from(v: Foo) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0 .0.upgrade().unwrap().__variant {
-            if let __data__::__variant_Foo::FooQux(_o) = &_o.__variant {
-                Ok(FooQux(Foo(Symbol(v.0 .0.clone()))))
+        if let __data__::__variant_Thingy::__data_Foo(_o) = &v.0 .0.upgrade().unwrap().__variant
+        {
+            if let __data__::__variant_Foo::__data_FooQux(_o) = &_o.__variant {
+                Ok(FooQux(Foo(Thingy(v.0 .0.clone()))))
             } else {
                 Err(crate::SModelError::Contravariant)
             }
@@ -238,18 +245,20 @@ impl From<FooBar> for Foo {
         Foo(v.0 .0.clone())
     }
 }
-impl From<FooBar> for Symbol {
+impl From<FooBar> for Thingy {
     fn from(v: FooBar) -> Self {
-        Symbol(v.0 .0 .0.clone())
+        Thingy(v.0 .0 .0.clone())
     }
 }
 impl TryFrom<FooBar> for FooBarBar {
     type Error = crate::SModelError;
     fn try_from(v: FooBar) -> Result<Self, Self::Error> {
-        if let __data__::__variant_Symbol::Foo(_o) = &v.0 .0 .0.upgrade().unwrap().__variant {
-            if let __data__::__variant_Foo::FooBar(_o) = &_o.__variant {
-                if let __data__::__variant_FooBar::FooBarBar(_o) = &_o.__variant {
-                    Ok(FooBarBar(FooBar(Foo(Symbol(v.0 .0 .0.clone())))))
+        if let __data__::__variant_Thingy::__data_Foo(_o) =
+            &v.0 .0 .0.upgrade().unwrap().__variant
+        {
+            if let __data__::__variant_Foo::__data_FooBar(_o) = &_o.__variant {
+                if let __data__::__variant_FooBar::__data_FooBarBar(_o) = &_o.__variant {
+                    Ok(FooBarBar(FooBar(Foo(Thingy(v.0 .0 .0.clone())))))
                 } else {
                     Err(crate::SModelError::Contravariant)
                 }
@@ -280,9 +289,9 @@ impl From<FooBarBar> for Foo {
         Foo(v.0 .0 .0.clone())
     }
 }
-impl From<FooBarBar> for Symbol {
+impl From<FooBarBar> for Thingy {
     fn from(v: FooBarBar) -> Self {
-        Symbol(v.0 .0 .0 .0.clone())
+        Thingy(v.0 .0 .0 .0.clone())
     }
 }
 #[derive(Clone, PartialEq, Hash)]
@@ -299,19 +308,19 @@ impl From<FooQux> for Foo {
         Foo(v.0 .0.clone())
     }
 }
-impl From<FooQux> for Symbol {
+impl From<FooQux> for Thingy {
     fn from(v: FooQux) -> Self {
-        Symbol(v.0 .0 .0.clone())
+        Thingy(v.0 .0 .0.clone())
     }
 }
-impl Symbol {
+impl Thingy {
     fn __ctor(&self) {}
 
     pub fn new(arena: &Arena) -> Self {
-        let __cto1 = Symbol(
+        let __cto1 = Thingy(
             arena
-                .allocate(__data__::Symbol {
-                    __variant: __data__::__variant_Symbol::__Nothing,
+                .allocate(__data__::__data_Thingy {
+                    __variant: __data__::__variant_Thingy::__Nothing,
                 })
                 .clone(),
         );
@@ -352,12 +361,12 @@ impl Symbol {
         }
         self.__nd_x()
     }
-    pub fn to<T: TryFrom<Symbol, Error = crate::SModelError>>(
+    pub fn to<T: TryFrom<Thingy, Error = crate::SModelError>>(
         &self,
     ) -> Result<T, crate::SModelError> {
         T::try_from(self.clone())
     }
-    pub fn is<T: TryFrom<Symbol, Error = crate::SModelError>>(&self) -> bool {
+    pub fn is<T: TryFrom<Thingy, Error = crate::SModelError>>(&self) -> bool {
         T::try_from(self.clone()).is_ok()
     }
 }
@@ -365,24 +374,25 @@ impl Foo {
     fn __ctor(&self) {}
 
     pub fn new(arena: &Arena) -> Self {
-        let __cto1 = Foo(Symbol(
+        let __cto1 = Foo(Thingy(
             arena
-                .allocate(__data__::Symbol {
-                    __variant: __data__::__variant_Symbol::Foo(::std::rc::Rc::new(
-                        __data__::Foo {
+                .allocate(__data__::__data_Thingy {
+                    __variant: __data__::__variant_Thingy::__data_Foo(::std::rc::Rc::new(
+                        __data__::__data_Foo {
                             __variant: __data__::__variant_Foo::__Nothing,
                         },
                     )),
                 })
                 .clone(),
         ));
-        Symbol::__ctor(&__cto1.0);
+        Thingy::__ctor(&__cto1.0);
         __cto1.__ctor();
         __cto1
     }
     fn __nd_name(&self) -> String {
         "Foo".into()
     }
+    #[doc = " Empty, Foo, FooBar or FooQux"]
     pub fn name(&self) -> String {
         if self.is::<FooBar>() {
             return FooBar(self.clone()).name();
@@ -404,16 +414,16 @@ impl FooBar {
     fn __ctor(&self) {}
 
     pub fn new(arena: &Arena) -> Self {
-        let __cto1 = FooBar(Foo(Symbol(
+        let __cto1 = FooBar(Foo(Thingy(
             arena
-                .allocate(__data__::Symbol {
-                    __variant: __data__::__variant_Symbol::Foo(::std::rc::Rc::new(
-                        __data__::Foo {
-                            __variant: __data__::__variant_Foo::FooBar(::std::rc::Rc::new(
-                                __data__::FooBar {
+                .allocate(__data__::__data_Thingy {
+                    __variant: __data__::__variant_Thingy::__data_Foo(::std::rc::Rc::new(
+                        __data__::__data_Foo {
+                            __variant: __data__::__variant_Foo::__data_FooBar(
+                                ::std::rc::Rc::new(__data__::__data_FooBar {
                                     __variant: __data__::__variant_FooBar::__Nothing,
-                                },
-                            )),
+                                }),
+                            ),
                         },
                     )),
                 })
@@ -430,11 +440,12 @@ impl FooBar {
         {
             let res = $crate::fmt::format(builtin #format_args(
                 "from bar; {}",
-                Symbol::__nd_base_example(&self.0 .0),
+                Thingy::__nd_base_example(&self.0 .0),
             ));
             res
         }
     }
+    #[doc = " Empty, Foo, FooBar or FooQux"]
     pub fn name(&self) -> String {
         if self.is::<FooBarBar>() {
             return FooBarBar(self.clone()).name();
@@ -458,13 +469,13 @@ impl FooBar {
 }
 impl FooBarBar {
     #[allow(non_snake_case)]
-    fn _x(&self) -> f64 {
-        (if let __data__::__variant_Symbol::Foo(o) =
+    fn m_x(&self) -> f64 {
+        (if let __data__::__variant_Thingy::__data_Foo(o) =
             &self.0 .0 .0 .0.upgrade().unwrap().__variant
         {
-            (if let __data__::__variant_Foo::FooBar(o) = &o.__variant {
-                (if let __data__::__variant_FooBar::FooBarBar(o) = &o.__variant {
-                    &o._x
+            (if let __data__::__variant_Foo::__data_FooBar(o) = &o.__variant {
+                (if let __data__::__variant_FooBar::__data_FooBarBar(o) = &o.__variant {
+                    (&o.m_x)
                 } else {
                     {
                         #[cold]
@@ -501,13 +512,13 @@ impl FooBarBar {
         .get()
     }
     #[allow(non_snake_case)]
-    fn set__x(&self, v: f64) {
-        (if let __data__::__variant_Symbol::Foo(o) =
+    fn set_m_x(&self, v: f64) {
+        (if let __data__::__variant_Thingy::__data_Foo(o) =
             &self.0 .0 .0 .0.upgrade().unwrap().__variant
         {
-            (if let __data__::__variant_Foo::FooBar(o) = &o.__variant {
-                (if let __data__::__variant_FooBar::FooBarBar(o) = &o.__variant {
-                    &o._x
+            (if let __data__::__variant_Foo::__data_FooBar(o) = &o.__variant {
+                (if let __data__::__variant_FooBar::__data_FooBarBar(o) = &o.__variant {
+                    (&o.m_x)
                 } else {
                     {
                         #[cold]
@@ -544,13 +555,13 @@ impl FooBarBar {
         .set(v);
     }
     #[allow(non_snake_case)]
-    fn _y(&self) -> String {
-        (if let __data__::__variant_Symbol::Foo(o) =
+    fn m_y(&self) -> String {
+        (if let __data__::__variant_Thingy::__data_Foo(o) =
             &self.0 .0 .0 .0.upgrade().unwrap().__variant
         {
-            (if let __data__::__variant_Foo::FooBar(o) = &o.__variant {
-                (if let __data__::__variant_FooBar::FooBarBar(o) = &o.__variant {
-                    &o._y
+            (if let __data__::__variant_Foo::__data_FooBar(o) = &o.__variant {
+                (if let __data__::__variant_FooBar::__data_FooBarBar(o) = &o.__variant {
+                    (&o.m_y)
                 } else {
                     {
                         #[cold]
@@ -588,13 +599,13 @@ impl FooBarBar {
         .clone()
     }
     #[allow(non_snake_case)]
-    fn set__y(&self, v: String) {
-        (if let __data__::__variant_Symbol::Foo(o) =
+    fn set_m_y(&self, v: String) {
+        (if let __data__::__variant_Thingy::__data_Foo(o) =
             &self.0 .0 .0 .0.upgrade().unwrap().__variant
         {
-            (if let __data__::__variant_Foo::FooBar(o) = &o.__variant {
-                (if let __data__::__variant_FooBar::FooBarBar(o) = &o.__variant {
-                    &o._y
+            (if let __data__::__variant_Foo::__data_FooBar(o) = &o.__variant {
+                (if let __data__::__variant_FooBar::__data_FooBarBar(o) = &o.__variant {
+                    (&o.m_y)
                 } else {
                     {
                         #[cold]
@@ -631,26 +642,26 @@ impl FooBarBar {
         .replace(v);
     }
     fn __ctor(&self, x: f64, y: &str) {
-        self.set__x(x);
-        self.set__y(y.into());
+        self.set_m_x(x);
+        self.set_m_y(y.into());
     }
     pub fn new(arena: &Arena, x: f64, y: &str) -> Self {
-        let __cto1 = FooBarBar(FooBar(Foo(Symbol(
+        let __cto1 = FooBarBar(FooBar(Foo(Thingy(
             arena
-                .allocate(__data__::Symbol {
-                    __variant: __data__::__variant_Symbol::Foo(::std::rc::Rc::new(
-                        __data__::Foo {
-                            __variant: __data__::__variant_Foo::FooBar(::std::rc::Rc::new(
-                                __data__::FooBar {
-                                    __variant: __data__::__variant_FooBar::FooBarBar(
-                                        ::std::rc::Rc::new(__data__::FooBarBar {
-                                            _x: ::std::cell::Cell::new(0.0),
-                                            _y: ::std::cell::RefCell::new("".into()),
+                .allocate(__data__::__data_Thingy {
+                    __variant: __data__::__variant_Thingy::__data_Foo(::std::rc::Rc::new(
+                        __data__::__data_Foo {
+                            __variant: __data__::__variant_Foo::__data_FooBar(
+                                ::std::rc::Rc::new(__data__::__data_FooBar {
+                                    __variant: __data__::__variant_FooBar::__data_FooBarBar(
+                                        ::std::rc::Rc::new(__data__::__data_FooBarBar {
+                                            m_x: ::std::cell::Cell::new(0.0),
+                                            m_y: ::std::cell::RefCell::new("".into()),
                                             __variant: __data__::__variant_FooBarBar::__Nothing,
                                         }),
                                     ),
-                                },
-                            )),
+                                }),
+                            ),
                         },
                     )),
                 })
@@ -664,18 +675,19 @@ impl FooBarBar {
         "FooBarBar".into()
     }
     fn __nd_x(&self) -> f64 {
-        self._x()
+        self.m_x()
     }
     fn __nd_base_example(&self) -> String {
         {
             let res = $crate::fmt::format(builtin #format_args(
                 "from {}; {}",
-                self._y(),
+                self.m_y(),
                 FooBar::__nd_base_example(&self.0),
             ));
             res
         }
     }
+    #[doc = " Empty, Foo, FooBar or FooQux"]
     pub fn name(&self) -> String {
         self.__nd_name()
     }
@@ -698,16 +710,16 @@ impl FooQux {
     fn __ctor(&self) {}
 
     pub fn new(arena: &Arena) -> Self {
-        let __cto1 = FooQux(Foo(Symbol(
+        let __cto1 = FooQux(Foo(Thingy(
             arena
-                .allocate(__data__::Symbol {
-                    __variant: __data__::__variant_Symbol::Foo(::std::rc::Rc::new(
-                        __data__::Foo {
-                            __variant: __data__::__variant_Foo::FooQux(::std::rc::Rc::new(
-                                __data__::FooQux {
+                .allocate(__data__::__data_Thingy {
+                    __variant: __data__::__variant_Thingy::__data_Foo(::std::rc::Rc::new(
+                        __data__::__data_Foo {
+                            __variant: __data__::__variant_Foo::__data_FooQux(
+                                ::std::rc::Rc::new(__data__::__data_FooQux {
                                     __variant: __data__::__variant_FooQux::__Nothing,
-                                },
-                            )),
+                                }),
+                            ),
                         },
                     )),
                 })
@@ -720,6 +732,7 @@ impl FooQux {
     fn __nd_name(&self) -> String {
         "FooQux".into()
     }
+    #[doc = " Empty, Foo, FooBar or FooQux"]
     pub fn name(&self) -> String {
         self.__nd_name()
     }
@@ -735,40 +748,40 @@ impl FooQux {
 #[allow(non_camel_case_types, non_snake_case)]
 mod __data__ {
     use super::*;
-    pub enum __variant_Symbol {
-        Foo(::std::rc::Rc<Foo>),
+    pub enum __variant_Thingy {
+        __data_Foo(::std::rc::Rc<__data_Foo>),
         __Nothing,
     }
-    pub struct Symbol {
-        pub __variant: __variant_Symbol,
+    pub struct __data_Thingy {
+        pub __variant: __variant_Thingy,
     }
     pub enum __variant_Foo {
-        FooBar(::std::rc::Rc<FooBar>),
-        FooQux(::std::rc::Rc<FooQux>),
+        __data_FooBar(::std::rc::Rc<__data_FooBar>),
+        __data_FooQux(::std::rc::Rc<__data_FooQux>),
         __Nothing,
     }
-    pub struct Foo {
+    pub struct __data_Foo {
         pub __variant: __variant_Foo,
     }
     pub enum __variant_FooBar {
-        FooBarBar(::std::rc::Rc<FooBarBar>),
+        __data_FooBarBar(::std::rc::Rc<__data_FooBarBar>),
         __Nothing,
     }
-    pub struct FooBar {
+    pub struct __data_FooBar {
         pub __variant: __variant_FooBar,
     }
     pub enum __variant_FooBarBar {
         __Nothing,
     }
-    pub struct FooBarBar {
-        pub _x: ::std::cell::Cell<f64>,
-        pub _y: ::std::cell::RefCell<String>,
+    pub struct __data_FooBarBar {
+        pub m_x: ::std::cell::Cell<f64>,
+        pub m_y: ::std::cell::RefCell<String>,
         pub __variant: __variant_FooBarBar,
     }
     pub enum __variant_FooQux {
         __Nothing,
     }
-    pub struct FooQux {
+    pub struct __data_FooQux {
         pub __variant: __variant_FooQux,
     }
 }
